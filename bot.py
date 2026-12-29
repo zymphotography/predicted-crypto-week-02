@@ -581,6 +581,8 @@ def get_positions() -> dict[str, dict[str, Any]]:
         items = data
     elif isinstance(data, dict) and isinstance(data.get("positions"), list):
         items = data["positions"]
+    elif isinstance(data, dict) and isinstance(data.get("items"), list):
+        items = data["items"]
     else:
         raise VenueAPIError(
             f"Venue /v1/positions returned unexpected shape: {type(data).__name__}",
